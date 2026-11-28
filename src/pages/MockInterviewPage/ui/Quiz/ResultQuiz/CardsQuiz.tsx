@@ -1,11 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import BtnAnswer from '@/shared/ui/BtnAnswer/BtnAnswer';
 
-import Icon from '@/shared/ui/Icon';
+import type { CardsQuizProps } from '@/pages/MockInterviewPage/model/CardsQuiz.types';
 import questionImage from '@/shared/assets/images/questionImage.webp';
 import styles from './ResultQuiz.module.scss';
 
-const CardsQuiz = ({ question, answers }) => {
+const CardsQuiz = ({ question, answers }: CardsQuizProps) => {
 	const navigate = useNavigate();
 	const answer = answers.find(answer => answer.id === question.id)?.answer;
 

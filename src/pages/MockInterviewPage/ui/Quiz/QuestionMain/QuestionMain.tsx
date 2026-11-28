@@ -5,8 +5,9 @@ import BtnAnswer from '@/shared/ui/BtnAnswer/BtnAnswer';
 import womanImg from '@/shared/assets/images/womanImg.webp';
 
 import styles from './QuestionMain.module.scss';
+import type { QuestionMainProps } from '@/pages/MockInterviewPage/model/QuestionMain.types';
 
-const QuestionMain = ({ question, answer, onAnswer }) => {
+const QuestionMain = ({ question, answer, onAnswer }: QuestionMainProps) => {
 	const [showAnswer, setShowAnswers] = useState(false);
 
 	return (

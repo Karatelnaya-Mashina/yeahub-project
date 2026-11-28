@@ -52,6 +52,7 @@ const MockInterviewPage = () => {
 		refetch: refetchSkills,
 	} = useGetSkillsQuery();
 
+	// Мультивыбор — остаётся
 	const toggleSpecialization = useArrayToggle<number>(
 		filters.specializationId,
 		newSpec => updateFiltersQuiz({ specializationId: newSpec }),
@@ -59,11 +60,19 @@ const MockInterviewPage = () => {
 	const toggleSkills = useArrayToggle<number>(filters.skills, newSkills =>
 		updateFiltersQuiz({ skills: newSkills }),
 	);
-	const toggleComplexity = useArrayToggle<string>(
-		filters.complexity,
-		newRanges => updateFiltersQuiz({ complexity: newRanges }),
+
+	// Одиночный выбор сложности
+	const handleComplexityChange = useCallback(
+		(id: string) => {
+			// повторный клик по выбранному — сброс (опционально)
+			updateFiltersQuiz({
+				complexity: filters.complexity === id ? '' : id,
+			});
+		},
+		[filters.complexity, updateFiltersQuiz],
 	);
 
+	// Одиночный выбор режима (уже был)
 	const handleModeChange = useCallback(
 		(newStatus: string) => {
 			updateFiltersQuiz({ mode: newStatus as QuizMode });
@@ -134,15 +143,13 @@ const MockInterviewPage = () => {
 					<FilterButtons
 						title='Уровень сложности'
 						items={COMPLEXITY_ITEMS}
-						selectedIds={
-							Array.isArray(filters.complexity) ? filters.complexity : []
-						}
-						onToggle={toggleComplexity}
+						selectedId={filters.complexity}
+						onToggle={handleComplexityChange}
 					/>
 					<FilterButtons
 						title='Выберите режим'
 						items={MODE_ITEMS}
-						selectedIds={Array.isArray(filters.mode) ? filters.mode : []}
+						selectedId={filters.mode}
 						onToggle={handleModeChange}
 					/>
 					<div className={styles.numberQuestions}>

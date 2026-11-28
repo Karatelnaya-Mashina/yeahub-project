@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useState } from 'react';
-
 import styles from './FilterButtons.module.scss';
 import type {
 	BaseFilterBtn,
@@ -11,26 +10,28 @@ const FilterButtons = <T extends BaseFilterBtn>({
 	items,
 	selectedIds,
 	selectedId,
+	isSingleSelect,
 	onToggle,
-	isSingleSelect = false,
 }: FilterButtonsProps<T>) => {
 	const [isExpanded, setIsExpanded] = useState(false);
 	const initialVisibleCount = 5;
 
 	const visibleElements = useMemo(() => {
 		const firstElements = Array.isArray(items) ? items : [];
-		return isExpanded ? firstElements : firstElements.slice(0, 5);
+		return isExpanded
+			? firstElements
+			: firstElements.slice(0, initialVisibleCount);
 	}, [items, isExpanded]);
 
 	const isActive = useCallback(
-		(id: number) => {
+		(id: T['id']) => {
 			return isSingleSelect ? selectedId === id : selectedIds?.includes(id);
 		},
 		[isSingleSelect, selectedId, selectedIds],
 	);
 
 	const handleClick = useCallback(
-		(id: number) => {
+		(id: T['id']) => {
 			onToggle?.(id);
 		},
 		[onToggle],
@@ -47,8 +48,8 @@ const FilterButtons = <T extends BaseFilterBtn>({
 				{visibleElements.map(item => (
 					<button
 						key={item.id}
-						className={`${styles.filter_item} ${isActive(Number(item.id)) ? styles.active : ''}`}
-						onClick={() => handleClick(Number(item.id))}
+						className={`${styles.filter_item} ${isActive(item.id) ? styles.active : ''}`}
+						onClick={() => handleClick(item.id)}
 					>
 						{item.title}
 					</button>

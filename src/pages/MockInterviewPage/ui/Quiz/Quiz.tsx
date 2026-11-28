@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
+import { useAppSelector } from '@/shared/lib/hooks/redux';
 
 import { useGetQuizQuestionsQuery, useFiltersQuiz } from '@/entities/quiz';
 import {
@@ -10,6 +11,7 @@ import {
 } from '@/features/quiz/quizSlice';
 import { saveToStorage } from '@/shared/lib/storage/localStorage';
 import { STORAGE_KEY } from '@/shared/lib/storage/constantsKEY';
+import type { Question } from '@/entities/questions';
 
 import ProgressBar from '@/shared/ui/ProgressBar/ProgressBar';
 import QuestionSteps from './QuestionSteps/QuestionSteps';
@@ -18,8 +20,6 @@ import SkeletonQuiz from './SkeletonQuiz/SkeletonQuiz';
 import ErrorState from '@/shared/ui/ErrorState/ErrorState';
 
 import styles from './Quiz.module.scss';
-import { useAppSelector } from '@/shared/lib/hooks/redux';
-import type { Question } from '@/entities/questions';
 
 const Quiz = () => {
 	const dispatch = useDispatch();
@@ -70,7 +70,7 @@ const Quiz = () => {
 		if (!first && move === -1) setCurrentIndex(prev => prev - 1);
 	};
 
-	const handleAnswer = (value: number) => {
+	const handleAnswer = (value: string) => {
 		if (!currentQuestion || !sessionId) return;
 
 		const exists = answers.some(a => a.id === currentQuestion.id);

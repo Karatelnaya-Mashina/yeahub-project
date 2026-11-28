@@ -21,6 +21,9 @@ import Plus from '../assets/icons/plus.svg';
 import Like from '../assets/icons/like.svg';
 import Dislike from '../assets/icons/dislike.svg';
 import Error from '../assets/icons/error.svg';
+import Collection from '../assets/icons/collectionImg.svg';
+import QuestionMark from '../assets/icons/questionMark.svg';
+import Star from '../assets/icons/star.svg';
 
 const ICONS = {
 	logo: Logo,
@@ -44,6 +47,9 @@ const ICONS = {
 	like: Like,
 	dislike: Dislike,
 	error: Error,
+	collection: Collection,
+	star: Star,
+	questionMark: QuestionMark,
 };
 
 type IconName = keyof typeof ICONS;

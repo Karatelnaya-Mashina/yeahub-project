@@ -14,35 +14,25 @@ export const useFiltersQuiz = () => {
 			limit: Number(searchParams.get('limit')) || 10,
 			specializationId: spec ? spec.split(',').map(Number) : [],
 			skills: skills ? skills.split(',').map(Number) : [],
-			complexity: complexity ? complexity.split(',') : [],
+			complexity: complexity || '',
 			mode: (searchParams.get('mode') as QuizMode) || 'Случайные',
 		} satisfies QuizParams;
 	}, [searchParams]);
 
 	const updateFiltersQuiz = useCallback(
-		(partialFilters: QuizParams) => {
+		(partialFilters: Partial<QuizParams>) => {
 			const params = new URLSearchParams(searchParams);
 
-			const map = {
-				limit: 'limit',
-				specializationId: 'specializationId',
-				skills: 'skills',
-				complexity: 'complexity',
-				mode: 'mode',
-			};
-
-			type FilterKey = keyof typeof map;
-
-			(Object.keys(partialFilters) as FilterKey[]).forEach(key => {
-				const paramKey = map[key];
-				if (!paramKey) return;
-				params.delete(paramKey);
-			});
+			if (partialFilters.limit !== undefined) params.delete('limit');
+			if (partialFilters.specializationId !== undefined)
+				params.delete('specializationId');
+			if (partialFilters.skills !== undefined) params.delete('skills');
+			if (partialFilters.complexity !== undefined) params.delete('complexity');
+			if (partialFilters.mode !== undefined) params.delete('mode');
 
 			if (partialFilters.limit != null) {
 				params.set('limit', String(partialFilters.limit));
 			}
-
 			if (partialFilters.specializationId?.length) {
 				params.set(
 					'specializationId',
@@ -52,8 +42,8 @@ export const useFiltersQuiz = () => {
 			if (partialFilters.skills?.length) {
 				params.set('skills', partialFilters.skills.join(','));
 			}
-			if (partialFilters.complexity?.length) {
-				params.set('complexity', partialFilters.complexity.join(','));
+			if (partialFilters.complexity) {
+				params.set('complexity', String(partialFilters.complexity));
 			}
 			if (partialFilters.mode && partialFilters.mode !== 'Случайные') {
 				params.set('mode', partialFilters.mode);

@@ -1,4 +1,4 @@
 export interface MarkdownRendererProps {
-	children: string;
+	children?: string | boolean;
 	className?: string;
 }

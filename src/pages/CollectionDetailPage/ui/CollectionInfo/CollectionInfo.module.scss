@@ -1,0 +1,95 @@
+@use '@/shared/styles/variables' as vars;
+
+.info {
+	padding: 1.5em;
+	width: 24.5em;
+	background: #fff;
+	border-radius: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 1.5em;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+	.section {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5em;
+	}
+
+	.label {
+		font-size: vars.$font-size-small;
+		color: vars.$color-text-gray;
+		margin: 0;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em;
+	}
+
+	.tag {
+		padding: 0.5em 1em;
+		border: 1px solid vars.$purple-dot;
+		border-radius: 12px;
+		font-size: vars.$font-size-base;
+		color: #000;
+	}
+
+	.company {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		img {
+			border-radius: 8px;
+		}
+		span {
+			font-weight: vars.$font-weight-medium;
+		}
+	}
+
+	.purpleText {
+		color: vars.$purple-color;
+		cursor: pointer;
+	}
+
+	.countBox {
+		width: fit-content;
+		padding: 0.5em 1em;
+		border: 1px solid vars.$purple-dot;
+		border-radius: 8px;
+		font-weight: vars.$font-weight-bold;
+	}
+
+	&__keywords {
+		margin-top: 1.5em;
+
+		&_keyword {
+			margin-top: 0.5em;
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 14px;
+			font-size: vars.$font-size-base;
+			font-weight: vars.$font-weight-regular;
+			color: vars.$purple-color;
+		}
+	}
+
+	.telegramBtn {
+		margin-top: 1em;
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		padding: 0.75em;
+		border: 1px solid #e0e0e0;
+		border-radius: 12px;
+		cursor: pointer;
+		font-size: vars.$font-size-small;
+
+		svg {
+			width: 1.5em;
+			height: 1.5em;
+		}
+	}
+}

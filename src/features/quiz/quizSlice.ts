@@ -47,7 +47,6 @@ const quizSlice = createSlice({
 		},
 		startNewQuizSession: (state, action) => {
 			const { sessionId, filters } = action.payload;
-			console.log(filters);
 
 			state.activeSessionId = sessionId;
 			state.sessions[sessionId] = {

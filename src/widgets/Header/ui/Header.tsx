@@ -25,6 +25,9 @@ const Header = () => {
 						<NavLink to='/mock-interview' className={styles.link}>
 							Тренажер
 						</NavLink>
+						<NavLink to='/collection' className={styles.link}>
+							Коллекции
+						</NavLink>
 						<NavLink to='/' className={styles.link}>
 							Материалы
 						</NavLink>

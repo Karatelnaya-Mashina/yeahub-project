@@ -1,0 +1,119 @@
+@use '@/shared/styles/variables' as vars;
+
+@keyframes pulse {
+	0% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.5;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+.page {
+	background-color: vars.$background-gray;
+	min-height: 100vh;
+	padding: 2.5em 0;
+}
+
+.main {
+	display: flex;
+	gap: 1.25em;
+	max-width: 90em;
+	margin: 0 auto;
+	padding: 0 7em;
+}
+
+.leftColumn {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 1.25em;
+}
+
+.rightColumn {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25em;
+	width: 24.5em;
+}
+.iconSkeleton {
+	width: 120px;
+	height: 120px;
+	background-color: #e0e0e0;
+	border-radius: 16px;
+	animation: pulse 1.5s infinite ease-in-out;
+}
+
+.headerBlock {
+	display: flex;
+	gap: 1.5em;
+	padding: 1.5em;
+	background: #fff;
+	border-radius: 24px;
+	animation: pulse 1.5s infinite ease-in-out;
+}
+
+.textSkeleton {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 0.8em;
+	justify-content: center;
+}
+
+.lineTitle {
+	height: 24px;
+	width: 60%;
+	background-color: #e0e0e0;
+	border-radius: 4px;
+}
+
+.lineDesc {
+	height: 16px;
+	width: 100%;
+	background-color: #e0e0e0;
+	border-radius: 4px;
+}
+
+.lineDescShort {
+	height: 16px;
+	width: 80%;
+	background-color: #e0e0e0;
+	border-radius: 4px;
+}
+
+.listBlock {
+	padding: 1.5em;
+	background: #fff;
+	border-radius: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+	animation: pulse 1.5s infinite ease-in-out;
+}
+
+.cardSkeleton {
+	height: 80px;
+	width: 100%;
+	background-color: #f0f0f0;
+	border-radius: 12px;
+}
+
+.sidebarSkeleton {
+	height: 400px;
+	width: 100%;
+	background: #fff;
+	border-radius: 24px;
+	animation: pulse 1.5s infinite ease-in-out;
+}
+
+.contactsSkeleton {
+	height: 150px;
+	width: 100%;
+	background: #fff;
+	border-radius: 24px;
+	animation: pulse 1.5s infinite ease-in-out;
+}

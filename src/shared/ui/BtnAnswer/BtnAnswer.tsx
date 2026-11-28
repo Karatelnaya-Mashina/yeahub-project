@@ -1,7 +1,7 @@
 import Icon from '@/shared/ui/Icon';
 
 import styles from './BtnAnswer.module.scss';
-import type { BtnAnswerName, BtnAnswerProps } from './BtnAnswer.types';
+import type { BtnAnswerProps } from './BtnAnswer.types';
 
 const BtnAnswer = ({
 	name,

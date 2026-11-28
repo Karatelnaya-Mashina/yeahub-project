@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '@/shared/lib/hooks/redux';
 import { Link } from 'react-router-dom';
 
 import Dashboard from './Dashboard';
@@ -11,7 +11,7 @@ import modalContainer from '@/shared/assets/images/modalContainer.webp';
 import styles from './ResultQuiz.module.scss';
 
 const ResultQuiz = () => {
-	const { answers, questions } = useSelector(state => state.quiz);
+	const { answers, questions } = useAppSelector(state => state.quiz);
 
 	const [isModalOpen, setIsModalOpen] = useState(false);
 

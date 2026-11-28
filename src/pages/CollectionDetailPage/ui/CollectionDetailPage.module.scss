@@ -1,0 +1,36 @@
+@use '@/shared/styles/variables' as vars;
+
+.page {
+	background-color: vars.$background-gray;
+	min-height: 100vh;
+	padding: 2.5em 0;
+}
+
+.main {
+	display: flex;
+	gap: 1.25em;
+	max-width: 90em;
+	padding: 0 7em;
+}
+
+.leftColumn {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 1.25em;
+}
+
+.rightColumn {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25em;
+	width: 24.5em;
+}
+
+.loading,
+.error {
+	text-align: center;
+	padding: 4em;
+	font-size: 1.2em;
+	color: vars.$color-text-gray;
+}

@@ -1,0 +1,191 @@
+@use '@/shared/styles/variables.scss' as vars;
+
+@keyframes pulse {
+	0% {
+		opacity: 0.6;
+	}
+	50% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0.6;
+	}
+}
+
+@mixin skeleton-block {
+	background-color: #e2e8f0;
+	border-radius: 8px;
+	animation: pulse 1.5s ease-in-out infinite;
+}
+
+.collections_list {
+	display: flex;
+	gap: 24px;
+	align-items: flex-start;
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 20px;
+}
+
+.collections {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	padding: 24px;
+	background-color: #fff;
+	border-radius: 24px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.collections_title {
+	font-size: 24px;
+	font-weight: 600;
+	margin-bottom: 10px;
+}
+
+.cards_wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.card {
+	display: flex;
+	gap: 20px;
+	padding: 20px;
+	border-radius: 16px;
+	background-color: #f8fafc;
+	border: 1px solid #f1f5f9;
+}
+
+.card_img {
+	@include skeleton-block;
+	width: 140px;
+	height: 140px;
+	flex-shrink: 0;
+	border-radius: 12px;
+}
+
+.card_info {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.card_tags {
+	display: flex;
+	gap: 8px;
+}
+
+.tag {
+	@include skeleton-block;
+	width: 60px;
+	height: 24px;
+	border-radius: 20px;
+}
+
+.card_title {
+	@include skeleton-block;
+	width: 70%;
+	height: 24px;
+}
+
+.card_title_short {
+	@include skeleton-block;
+	width: 40%;
+	height: 20px;
+}
+
+.card_meta {
+	display: flex;
+	gap: 16px;
+	margin-top: 4px;
+}
+
+.meta_item {
+	@include skeleton-block;
+	width: 100px;
+	height: 16px;
+}
+
+.card_specs {
+	display: flex;
+	gap: 12px;
+	margin-top: auto;
+}
+
+.spec {
+	@include skeleton-block;
+	width: 80px;
+	height: 16px;
+}
+
+.pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+.pagination_item {
+	@include skeleton-block;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+}
+
+.filter {
+	@include skeleton-block;
+	width: 320px;
+	padding: 24px;
+	background-color: #fff;
+	border-radius: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	animation: none;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.search {
+	@include skeleton-block;
+	width: 100%;
+	height: 44px;
+	border-radius: 12px;
+}
+
+.filter_group {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.filter_title {
+	@include skeleton-block;
+	width: 120px;
+	height: 16px;
+}
+
+.filter_buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.filter_btn {
+	@include skeleton-block;
+	width: 100px;
+	height: 36px;
+	border-radius: 8px;
+}
+
+.filter_btn_wide {
+	@include skeleton-block;
+	width: 140px;
+	height: 36px;
+	border-radius: 8px;
+}

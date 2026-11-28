@@ -6,7 +6,7 @@ export interface QuizParams {
 	limit?: number;
 	specializationId?: number[];
 	skills?: number[];
-	complexity?: number[] | string[];
+	complexity?: number[] | string;
 	mode?: QuizMode;
 	sessionId?: string;
 }
@@ -24,5 +24,5 @@ export interface QuizResponse {
 		startDate: string;
 	};
 	page: number;
-	total?: number;
+	fullCount?: number;
 }
