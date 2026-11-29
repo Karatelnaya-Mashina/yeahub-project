@@ -1,4 +1,4 @@
-import styles from './CollectionDetailSkeleton .module.scss';
+import styles from './CollectionDetailSkeleton.module.scss';
 
 export const CollectionDetailSkeleton = () => {
 	return (

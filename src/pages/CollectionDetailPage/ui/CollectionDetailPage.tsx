@@ -1,11 +1,13 @@
-import { useParams } from 'react-router';
+import { useParams } from 'react-router-dom';
 import { useState } from 'react';
+
 import { useGetCollectionIdQuery } from '@/entities/collections/api/collectionDetailApi';
 import { CollectionHeader } from './CollectionHeader/CollectionHeader';
 import { CollectionQuestionsList } from './CollectionQuestionsList/CollectionQuestionsList ';
 import { CollectionInfo } from './CollectionInfo/CollectionInfo';
 import { CollectionContacts } from './CollectionContacts/CollectionContacts';
-import { CollectionDetailSkeleton } from './CollectionDetailSkeleton/CollectionDetailSkeleton ';
+import { CollectionDetailSkeleton } from './CollectionDetailSkeleton/CollectionDetailSkeleton';
+
 import styles from './CollectionDetailPage.module.scss';
 
 const CollectionDetailPage = () => {

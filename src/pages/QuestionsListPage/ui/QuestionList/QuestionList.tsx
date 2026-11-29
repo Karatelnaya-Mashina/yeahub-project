@@ -1,5 +1,5 @@
 import QuestionCard from '../QuestionCard/QuestionCard';
-import Pagination from '../../../../shared/ui/Pagination/Pagination';
+import Pagination from '@/shared/ui/Pagination/Pagination';
 import QuestionListSkeleton from '../QuestionListSkeleton/QuestionListSkeleton';
 import ErrorState from '@/shared/ui/ErrorState/ErrorState';
 

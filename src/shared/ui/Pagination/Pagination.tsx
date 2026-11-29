@@ -4,7 +4,7 @@ import usePagination from '@/shared/lib/hooks/usePagination';
 import Icon from '@/shared/ui/Icon';
 
 import styles from './Pagination.module.scss';
-import type { PaginationProps } from '../../../pages/QuestionsListPage/model/Pagination.types';
+import type { PaginationProps } from './Pagination.types';
 
 const Pagination = ({
 	total = 0,
